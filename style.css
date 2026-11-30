@@ -3076,7 +3076,7 @@ button:focus-visible {
 @media print {
   @page {
     size: A4 portrait;
-    margin: 12mm;
+    margin: 10mm;
   }
 
   * {
@@ -3096,11 +3096,16 @@ button:focus-visible {
     padding: 0 !important;
   }
 
-  nav, header, footer, button, .btn, [class*="chat"], [id*="chat"], [class*="bot"], [id*="bot"] {
+  nav, header, footer, button, .btn,
+  [class*="chat"], [id*="chat"], [class*="bot"], [id*="bot"],
+  [class*="top"], [id*="top"] {
     display: none !important;
   }
 
-  section, .section, main, .container, .row, .grid {
+  section, .section, main, .container, .row, .grid,
+  [class*="grid"], [class*="flex"] {
+    display: block !important;
+    width: 100% !important;
     height: auto !important;
     min-height: 0 !important;
     overflow: visible !important;
@@ -3108,14 +3113,26 @@ button:focus-visible {
     page-break-inside: auto !important;
   }
 
-  .card, [class*="card"], .edu-item, .project-item, .cert-item {
+  h1, h2, h3, .section-header, .section-title {
+    break-after: avoid !important;
+    page-break-after: avoid !important;
+  }
+
+  .card, [class*="card"], .edu-card, .education-card,
+  .project-card, .skill-card, .achievement-card, .cert-card, .certification-card {
+    display: block !important;
+    width: 100% !important;
+    margin-bottom: 10px !important;
     break-inside: avoid !important;
     page-break-inside: avoid !important;
   }
 
   img {
     max-width: 100% !important;
+    max-height: 220px !important;
+    width: auto !important;
     height: auto !important;
+    object-fit: contain !important;
     break-inside: avoid !important;
     page-break-inside: avoid !important;
   }
