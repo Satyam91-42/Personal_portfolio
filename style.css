@@ -3074,7 +3074,7 @@ button:focus-visible {
     outline-offset: 4px;
 }
 /* =========================================================
-   PRINT & PDF FIX FOR PORTFOLIO (PASTE AT THE VERY END)
+   FINAL COMPLETE PRINT & PDF FIX (PASTE AT THE VERY END)
    ========================================================= */
 @media print {
   * {
@@ -3086,19 +3086,41 @@ button:focus-visible {
   html,
   body {
     width: 100% !important;
+    height: auto !important;
     margin: 0 !important;
     padding: 0 !important;
     overflow: visible !important;
   }
 
-  /* Har section aur card ko page break par adha-adha katne se roke */
+  /* 1. Blank page gaps rokne ke liye: sections par 100vh aur section-lock band */
   section,
   .section,
+  header,
+  .hero,
+  [id="home"],
+  [id="about"],
   [id="education"],
   [id="skills"],
   [id="projects"],
   [id="achievements"],
   [id="certifications"],
+  [id="contact"] {
+    min-height: auto !important;
+    height: auto !important;
+    padding-top: 16px !important;
+    padding-bottom: 16px !important;
+    margin-bottom: 8px !important;
+    break-inside: auto !important;
+    page-break-inside: auto !important;
+  }
+
+  /* Heading ke turant baad page break na ho */
+  h1, h2, h3, .section-header, .section-title {
+    break-after: avoid !important;
+    page-break-after: avoid !important;
+  }
+
+  /* 2. Individual cards (Education, Skills, Projects, Achievements, Certifications) adhe na katein */
   .education-card,
   .edu-card,
   .skill-card,
@@ -3106,31 +3128,44 @@ button:focus-visible {
   .achievement-card,
   .certification-card,
   .cert-card,
-  .card {
+  .card,
+  [class*="-card"],
+  [class*="card-"] {
     break-inside: avoid !important;
     page-break-inside: avoid !important;
+    margin-bottom: 10px !important;
   }
 
-  /* Grid/Flex containers ka overflow aur half-cut prevent kare */
-  .grid,
-  .row,
-  [class*="grid"],
-  [class*="flex"] {
-    overflow: visible !important;
+  /* 3. Navbar, Chatbox icon (🤖), aur Back-to-Top button ko print se completely hide kare */
+  nav,
+  .navbar,
+  [class*="chat"],
+  [id*="chat"],
+  [class*="bot"],
+  [id*="bot"],
+  [class*="widget"],
+  [id*="widget"],
+  [class*="float"],
+  [class*="fixed"],
+  .back-to-top,
+  [class*="top-btn"],
+  [style*="position: fixed"],
+  [style*="position:fixed"] {
+    display: none !important;
+    visibility: hidden !important;
+    opacity: 0 !important;
   }
 
-  /* Profile photo aur certificate images clear aur poori dikhein */
+  /* 4. Profile photo aur certificate images clean aur poori dikhein */
   img {
     max-width: 100% !important;
     height: auto !important;
-    object-fit: contain !important;
     break-inside: avoid !important;
     page-break-inside: avoid !important;
     opacity: 1 !important;
     visibility: visible !important;
   }
 
-  /* Scroll-reveal / fade-in animations ko print me hidden rehne se roke */
   [data-aos],
   .reveal,
   .fade-in {
