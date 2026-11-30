@@ -3073,3 +3073,68 @@ button:focus-visible {
     outline: 2px solid #38bdf8;
     outline-offset: 4px;
 }
+/* =========================================================
+   PRINT & PDF FIX FOR PORTFOLIO (PASTE AT THE VERY END)
+   ========================================================= */
+@media print {
+  * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+    box-sizing: border-box !important;
+  }
+
+  html,
+  body {
+    width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow: visible !important;
+  }
+
+  /* Har section aur card ko page break par adha-adha katne se roke */
+  section,
+  .section,
+  [id="education"],
+  [id="skills"],
+  [id="projects"],
+  [id="achievements"],
+  [id="certifications"],
+  .education-card,
+  .edu-card,
+  .skill-card,
+  .project-card,
+  .achievement-card,
+  .certification-card,
+  .cert-card,
+  .card {
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+  }
+
+  /* Grid/Flex containers ka overflow aur half-cut prevent kare */
+  .grid,
+  .row,
+  [class*="grid"],
+  [class*="flex"] {
+    overflow: visible !important;
+  }
+
+  /* Profile photo aur certificate images clear aur poori dikhein */
+  img {
+    max-width: 100% !important;
+    height: auto !important;
+    object-fit: contain !important;
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+  }
+
+  /* Scroll-reveal / fade-in animations ko print me hidden rehne se roke */
+  [data-aos],
+  .reveal,
+  .fade-in {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
