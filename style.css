@@ -3102,8 +3102,18 @@ button:focus-visible {
     display: none !important;
   }
 
-  section, .section, main, .container, .row, .grid,
-  [class*="grid"], [class*="flex"] {
+  /* Hero section mein text aur photo ko side-by-side hi rakhein */
+  #home, .hero, .hero-container, .hero-content {
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 20px !important;
+  }
+
+  /* Baaki sections aur grids ko print ke liye clean stack karein */
+  section:not(#home), .section:not(.hero), main, .container, .row, .grid,
+  [class*="grid"] {
     display: block !important;
     width: 100% !important;
     height: auto !important;
@@ -3132,7 +3142,7 @@ button:focus-visible {
     max-height: 220px !important;
     width: auto !important;
     height: auto !important;
-    object-fit: contain !important;
+    object-fit: cover !important;
     break-inside: avoid !important;
     page-break-inside: avoid !important;
   }
