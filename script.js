@@ -82,7 +82,7 @@ document.addEventListener("DOMContentLoaded", function () {
         ) {
             link.addEventListener("click", function (event) {
                 event.preventDefault();
-                alert("This project link will be available soon!");
+                alert("https://oxygen-exam-enterprise.onrender.com!");
             });
         }
     });
